@@ -36,6 +36,8 @@ def gate_problems(line):
         found.append("the entry has stray outer whitespace")
     if "  " in line:
         found.append("the entry contains a double space")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        found.append("the entry contains a control character")
     if not line.endswith((".", "!", "?")):
         found.append("the entry lacks closing punctuation")
     if len(line) > CHARACTER_LIMIT:
